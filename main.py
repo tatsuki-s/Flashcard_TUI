@@ -1,16 +1,19 @@
 from textual.app import App, ComposeResult
-from textual.widgets import Footer, Header, Static, Input, Button
+from textual.widgets import Footer, Header, Static, Input, Button, Digits
 import sqlite3
+
+class MenuScreen(Digits):
+    def compose(self) -> ComposeResult:
+        yield Static("Welcome to Flashcard App!")
 
 class FlashcardApp(App):
 
     BINDINGS = []
 
     def compose(self) -> ComposeResult:
-        self.msg = Static("")
-        self.input = Input(placeholder="名前を入力")
-        yield self.input
+        self.page = MenuScreen()
         yield Header()
+        yield self.page
         yield Footer()
 
 if __name__ == "__main__":
